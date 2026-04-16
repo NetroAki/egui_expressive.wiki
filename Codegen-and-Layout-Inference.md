@@ -93,3 +93,130 @@ for el in &elements {
     println!("  {} at ({}, {})", el.id, el.x, el.y);
 }
 ```
+
+---
+
+## Multi-file output
+
+The plugin exports a complete Rust module structure. Use `generate_multi_file_output` to produce all files at once:
+
+```rust
+use egui_expressive::{
+    generate_multi_file_output, ArtboardOutput, MultiFileOutput,
+    infer_layout, parse_json_sidecar, InferenceOptions,
+};
+
+// Parse each artboard's sidecar
+let (info, elements) = parse_json_sidecar(&json).unwrap();
+let nodes = infer_layout(&elements, &InferenceOptions::default());
+
+let artboards = vec![
+    ArtboardOutput {
+        name: info.name.clone(),
+        nodes,
+        bg_color: None,
+        artboard_w: info.width,
+        artboard_h: info.height,
+        text_fields: vec!["email".into(), "password".into()],
+        button_labels: vec!["Sign In".into(), "Forgot Password".into()],
+    },
+];
+
+let output: MultiFileOutput = generate_multi_file_output(&artboards);
+
+// Write files
+std::fs::write("generated/mod.rs", &output.mod_rs).unwrap();
+std::fs::write("generated/tokens.rs", &output.tokens_rs).unwrap();
+std::fs::write("generated/state.rs", &output.state_rs).unwrap();
+std::fs::write("generated/components.rs", &output.components_rs).unwrap();
+for (filename, content) in &output.artboard_files {
+    std::fs::write(format!("generated/{}", filename), content).unwrap();
+}
+```
+
+### Generated file structure
+
+```
+generated/
+├── mod.rs          ← pub mod tokens; pub mod state; pub mod login_screen; ...
+├── tokens.rs       ← pub const SURFACE: Color32 = ...; pub const SPACING_MD: f32 = 16.0;
+├── state.rs        ← pub struct LoginScreenState { pub email: String, ... }
+│                      pub enum LoginScreenAction { SignIn, ForgotPassword }
+├── components.rs   ← pub fn styled_button(ui: &mut Ui, label: &str) -> Response { ... }
+├── login_screen.rs ← pub fn draw_login_screen(ui: &mut Ui, state: &mut LoginScreenState) { ... }
+└── login_screen.json
+```
+
+### Standalone file generators
+
+```rust
+use egui_expressive::{
+    generate_tokens_file, generate_state_file, generate_mod_file,
+    generate_components_file, ArtboardState, ComponentDef,
+};
+use std::collections::HashMap;
+use egui::Color32;
+
+// tokens.rs
+let mut colors = HashMap::new();
+colors.insert("SURFACE".into(), Color32::from_rgb(28, 27, 31));
+colors.insert("PRIMARY".into(), Color32::from_rgb(187, 177, 255));
+let tokens = generate_tokens_file(&colors, &[8.0, 16.0, 24.0]);
+
+// state.rs
+let artboards = vec![ArtboardState {
+    name: "LoginScreen".into(),
+    text_fields: vec!["email".into(), "password".into()],
+    button_labels: vec!["SignIn".into()],
+}];
+let state = generate_state_file(&artboards);
+
+// mod.rs
+let mod_file = generate_mod_file(&["login_screen", "dashboard"]);
+
+// components.rs
+let components = vec![ComponentDef {
+    name: "primary_button".into(),
+    fill: Color32::from_rgb(187, 177, 255),
+    rounding: 20.0,
+    text_size: 14.0,
+    text_color: Color32::from_rgb(56, 30, 114),
+}];
+let comps = generate_components_file(&components);
+```
+
+---
+
+## Illustrator plugin installation
+
+### Windows
+```
+illustrator-plugin/install.bat
+```
+Double-click to auto-detect your Illustrator version and install.
+
+### macOS
+```bash
+cd illustrator-plugin && chmod +x install.sh && ./install.sh
+```
+
+### Manual
+Copy `manifest.json`, `plugin.js`, `index.html` to:
+- **Windows**: `%APPDATA%\Adobe\UXP\PluginsStorage\ILST\28\develop\egui_expressive_export\`
+- **macOS**: `~/Library/Application Support/Adobe/UXP/PluginsStorage/ILST/28/develop/egui_expressive_export\`
+
+Replace `28` with your Illustrator version (28=2024, 27=2023, 26=2022).
+
+### Third-party plugin effects
+
+The plugin detects and annotates elements affected by third-party plugins:
+
+| Effect type | Detection | Fallback |
+|-------------|-----------|---------|
+| Gradient mesh (`MeshItem`) | Detected | Approximate with `radial_gradient` |
+| Envelope/3D (`PluginItem`) | Detected | Manual recreation required |
+| Pattern fill | Name + matrix readable | Tile artwork not accessible |
+| Art/pattern brush | Detected | Expand to get path data |
+| Live effects (Phantasm, Astute) | Presence detected | Parameters not accessible |
+
+Elements with opaque effects are flagged in the plugin UI and emit `// ⚠️` comments in generated code.

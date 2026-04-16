@@ -26,6 +26,13 @@ An authoring-layer helper library on top of [egui](https://github.com/emilk/egui
 | [[Blur Effects]] | Soft shadows, glow, image blur |
 | [[SwiftUI Patterns]] | ViewModifier, GeometryProxy, Navigator, ScrollList |
 | [[Cookbook]] | Common patterns: DAW strip, step sequencer, timeline |
+| [[Theme and Elevation]] | SemanticColors, Theme, Elevation, Border |
+| [[Typography System]] | TypeSpec, TypeScale, render_text, TypeLabel |
+| [[Icons]] | Icon widget, IconButton, 60 Material Symbols codepoints |
+| [[SVG and ASE]] | SVG path parsing, full SVG import, ASE color palettes |
+| [[Codegen and Layout Inference]] | Illustrator→Rust scaffold, diff_sidecars, naming conventions |
+| [[Flex Layout]] | FlexContainer, FlexSize, flex_row!/flex_col!, aspect_ratio_fit |
+| [[Transforms and Clipping]] | Transform2D, dashed strokes, clipped_rounded_rect |
 
 ---
 

@@ -347,6 +347,60 @@ The panel animates open/close with a smoothstep ease.
 
 ---
 
+## ActiveStepBar
+
+A row of thin rectangles that highlights the active step. Reusable for step sequencers, progress indicators, and paginators.
+
+```rust
+use egui_expressive::ActiveStepBar;
+
+// 16-step bar, step 4 active
+ui.add(
+    ActiveStepBar::new(16, self.current_step)
+        .height(4.0)
+        .color(Color32::from_rgb(100, 180, 255))
+        .inactive_color(Color32::from_gray(50))
+        .gap(2.0),
+);
+```
+
+---
+
+## Badge
+
+A rounded pill with centered text. Reusable for track numbers, notification counts, status labels, and version tags.
+
+```rust
+use egui_expressive::Badge;
+
+// Track index badge
+ui.add(Badge::new("1").color(Color32::from_rgb(80, 120, 200)));
+
+// Status label
+ui.add(Badge::new("LIVE").color(Color32::from_rgb(200, 60, 60)));
+
+// Version tag
+ui.add(Badge::new("v0.3").color(Color32::from_gray(60)).text_color(Color32::from_gray(200)));
+```
+
+---
+
+## RotatedLabel
+
+Renders text at an arbitrary angle. Handles hit-testing and sizing automatically.
+
+```rust
+use egui_expressive::RotatedLabel;
+
+// 90° vertical label (bottom-to-top) — for axis labels, sidebar tabs
+ui.add(RotatedLabel::vertical("CHANNEL 1").color(Color32::from_gray(180)));
+
+// Custom angle
+ui.add(RotatedLabel::new("DIAGONAL", 45.0).font_size(10.0));
+```
+
+---
+
 ## DragNumber
 
 A draggable numeric display — like FL Studio's BPM counter. Shows a number inline; click-drag horizontally to change the value.

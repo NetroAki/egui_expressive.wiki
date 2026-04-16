@@ -1,33 +1,56 @@
 # egui_expressive
 
-The full documentation is hosted at **[netroaki.github.io/egui_expressive](https://netroaki.github.io/egui_expressive/)**.
+An authoring-layer helper library on top of [egui](https://github.com/emilk/egui) 0.31. It reduces the boilerplate of building polished custom widgets — every shape, interaction, and pixel still goes through egui's own `Painter`, `Shape`, `Ui`, and `Response` systems.
 
-It covers all 15 modules with API references, usage examples, and design notes.
+**Docs site:** https://netroaki.github.io/egui_expressive/  
+**Repository:** https://github.com/NetroAki/egui_expressive  
+**License:** MIT or Apache-2.0 (both permit commercial use)
 
 ---
 
-## Quick links
+## What's in this wiki
 
-- [Documentation site](https://netroaki.github.io/egui_expressive/)
-- [Repository](https://github.com/NetroAki/egui_expressive)
-- [Crate on crates.io](https://crates.io/crates/egui_expressive) *(once published)*
+| Page | What it covers |
+|------|----------------|
+| [[Getting Started]] | Installation, first widget, project setup |
+| [[Drawing and Shapes]] | LayeredPainter, ShapeBuilder, shadows, gradients |
+| [[Style and Theming]] | DesignTokens, VisualState, color palettes, text styles |
+| [[State Management]] | StateSlot, StateMachine, InteractionState |
+| [[Interaction]] | DragDelta, PanZoom, gesture helpers |
+| [[Animation]] | Easing, Tween, Spring, Transition |
+| [[Large Surfaces]] | LargeCanvas, ViewportCuller — 50k+ px canvases |
+| [[Widgets]] | Knob, Fader, Meter, StepGrid, ChannelStrip, and more |
+| [[Layout Macros]] | vstack!, hstack!, zstack!, Tw style builder |
+| [[Material Design 3]] | Full M3 component library (21 components) |
+| [[Figma Integration]] | Figma Tokens JSON → Rust code exporter |
+| [[Debug and DevTools]] | DebugOverlay, runtime property editor |
+| [[Cookbook]] | Common patterns: DAW strip, step sequencer, timeline |
 
-## Modules
+---
 
-| Module | Description |
-|--------|-------------|
-| `draw` | LayeredPainter, ShapeBuilder, shadows, gradients, icons |
-| `style` | VisualState, DesignTokens, SurfacePalette, Lerp, TextStyles |
-| `state` | StateSlot, StateMachine, InteractionState |
-| `interaction` | DragDelta, PanZoom, drag_to_value_delta |
-| `animation` | Easing, Tween, Spring, AnimSequence, Transition |
-| `surface` | LargeCanvas, ViewportCuller |
-| `widgets` | Knob, Fader, Meter, StepGrid, ChannelStrip, TimelineClip, Ruler, Waveform, and more |
-| `debug` | DebugOverlay, debug_label, debug_interaction |
-| `blur` | Gaussian soft shadows, software blur |
-| `devtools` | Runtime visual property editor |
-| `figma` | Figma Tokens JSON to Rust exporter |
-| `layout` | vstack!, hstack!, zstack! macros |
-| `m3` | Full Material Design 3 — 21 components |
-| `tailwind` | Tw style builder with Tailwind utility methods |
-| `swiftui` | Navigator, ScrollList, GeometryProxy, ViewModifier |
+## Quick example
+
+```rust
+use egui_expressive::{Knob, KnobStyle, vstack};
+
+// In your egui update function:
+vstack!(ui, gap: 8.0, {
+    ui.add(
+        Knob::new(&mut self.gain, -60.0..=6.0)
+            .size(48.0)
+            .label("GAIN")
+            .style(KnobStyle::Default)
+            .default_value(0.0),
+    );
+});
+```
+
+---
+
+## Design philosophy
+
+- **egui is the floor.** Nothing in this crate bypasses egui's renderer or layout engine.
+- **Zero cost when unused.** Import only the modules you need.
+- **Builders terminate into egui types.** `ShapeBuilder::rect(...).build()` returns `egui::Shape`.
+- **State machines over boolean soup.** `StateMachine<S>` instead of five `bool` fields.
+- **Culling is first class.** `ViewportCuller` is a core primitive, not an afterthought.

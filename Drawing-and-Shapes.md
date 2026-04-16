@@ -151,3 +151,54 @@ fonts.families.entry(egui::FontFamily::Name("icons".into()))
     .push("material_symbols".to_owned());
 ctx.set_fonts(fonts);
 ```
+
+---
+
+## Radial Gradients
+
+Radial gradients are rendered as triangle-fan meshes.
+
+```rust
+use egui_expressive::{radial_gradient, radial_gradient_rect};
+
+// Circular radial gradient (center → edge)
+let shape = radial_gradient(
+    center,
+    radius,
+    Color32::from_rgb(255, 200, 50),  // inner color
+    Color32::TRANSPARENT,              // outer color
+    32,                                // segments (higher = smoother)
+);
+ui.painter().add(shape);
+
+// Elliptical, fitted to a rect
+let shape = radial_gradient_rect(
+    rect,
+    Color32::from_rgba_unmultiplied(255, 255, 255, 40),
+    Color32::TRANSPARENT,
+    24,
+);
+ui.painter().add(shape);
+```
+
+---
+
+## Texture Overlays
+
+Procedural overlays for retro or stylized rendering.
+
+```rust
+use egui_expressive::{scan_lines, dot_matrix, vignette};
+
+// CRT scan-line overlay
+let shapes = scan_lines(rect, 2.0, 0.15);  // line_height, alpha
+ui.painter().extend(shapes);
+
+// Halftone dot matrix
+let shapes = dot_matrix(rect, 6.0, 1.5, Color32::from_black_alpha(40));
+ui.painter().extend(shapes);
+
+// Edge vignette (darkens corners)
+let shape = vignette(rect, Color32::BLACK, 0.6);  // color, strength 0..1
+ui.painter().add(shape);
+```

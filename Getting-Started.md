@@ -7,10 +7,10 @@ Add to your `Cargo.toml`:
 ```toml
 [dependencies]
 egui_expressive = { git = "https://github.com/NetroAki/egui_expressive" }
-egui = "0.31"
+egui = "0.34"
 
 [dev-dependencies]
-eframe = "0.31"
+eframe = "0.34"
 ```
 
 The `debug` feature is on by default — it enables `DebugOverlay` and `DevToolsPanel`. To disable in release:

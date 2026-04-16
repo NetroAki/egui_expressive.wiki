@@ -1,10 +1,24 @@
 # Figma Integration
 
-## Figma Tokens exporter
+## Figma Plugin
+
+The repository includes a Figma plugin (`figma-plugin/`) that extracts design tokens directly from your Figma file — no manual export step needed.
+
+### Install the plugin
+
+1. In Figma, go to **Plugins → Development → Import plugin from manifest**.
+2. Select `figma-plugin/manifest.json` from the cloned repository.
+3. Run the plugin from **Plugins → egui_expressive Tokens**.
+
+The plugin extracts paint styles, text styles, effect styles, and variables from your file and outputs Figma Tokens JSON. Click **Copy** or **Download** to save it.
+
+---
+
+## Figma Tokens CLI exporter
 
 The `figma-export` binary converts a Figma Tokens plugin JSON export into Rust source code that constructs a `DesignTokens` value.
 
-### Export from Figma
+### Export from Figma (alternative)
 
 1. Install the [Figma Tokens](https://www.figma.com/community/plugin/843461159747178978) plugin in Figma.
 2. In the plugin, go to **Export** and save as JSON.

@@ -1,10 +1,9 @@
 # egui_expressive
 
-An authoring-layer helper library on top of [egui](https://github.com/emilk/egui) 0.31. It reduces the boilerplate of building polished custom widgets — every shape, interaction, and pixel still goes through egui's own `Painter`, `Shape`, `Ui`, and `Response` systems.
+An authoring-layer helper library on top of [egui](https://github.com/emilk/egui) 0.34. It reduces the boilerplate of building polished custom widgets — every shape, interaction, and pixel still goes through egui's own `Painter`, `Shape`, `Ui`, and `Response` systems.
 
-**Docs site:** https://netroaki.github.io/egui_expressive/  
 **Repository:** https://github.com/NetroAki/egui_expressive  
-**License:** MIT or Apache-2.0 (both permit commercial use)
+**License:** MIT
 
 ---
 

@@ -292,3 +292,55 @@ FloatingPanel::new(ui.id().with("mixer"), "Mixer")
         // mixer content
     });
 ```
+
+---
+
+## DragReorder
+
+Drag-to-reorder list. Items are reordered in-place when dropped.
+
+```rust
+use egui_expressive::DragReorder;
+
+DragReorder::new(ui.id().with("tracks"), &mut self.tracks)
+    .show(ui, |ui, item, _idx| {
+        ui.label(&item.name);
+    });
+```
+
+---
+
+## VerticalDrag
+
+Minimal vertical drag fader — a thin fill bar with a notch. Useful for compact channel strips or parameter rows.
+
+```rust
+use egui_expressive::VerticalDrag;
+
+ui.add(
+    VerticalDrag::new(&mut self.value, 0.0..=1.0)
+        .size(Vec2::new(16.0, 80.0))
+        .label("VOL"),
+);
+```
+
+Hold Shift for fine control.
+
+---
+
+## CollapsePanel
+
+Animated collapsible section with a rotating arrow indicator.
+
+```rust
+use egui_expressive::CollapsePanel;
+
+CollapsePanel::new(ui.id().with("fx"), "FX Chain", &mut self.fx_open)
+    .show(ui, |ui| {
+        // content shown when expanded
+        ui.label("Reverb");
+        ui.label("Delay");
+    });
+```
+
+The panel animates open/close with a smoothstep ease.

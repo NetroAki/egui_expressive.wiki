@@ -23,6 +23,8 @@ An authoring-layer helper library on top of [egui](https://github.com/emilk/egui
 | [[Material Design 3]] | Full M3 component library (21 components) |
 | [[Figma Integration]] | Figma Tokens JSON → Rust code exporter |
 | [[Debug and DevTools]] | DebugOverlay, runtime property editor |
+| [[Blur Effects]] | Soft shadows, glow, image blur |
+| [[SwiftUI Patterns]] | ViewModifier, GeometryProxy, Navigator, ScrollList |
 | [[Cookbook]] | Common patterns: DAW strip, step sequencer, timeline |
 
 ---

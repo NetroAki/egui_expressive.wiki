@@ -201,4 +201,26 @@ ui.painter().extend(shapes);
 // Edge vignette (darkens corners)
 let shape = vignette(rect, Color32::BLACK, 0.6);  // color, strength 0..1
 ui.painter().add(shape);
+
+---
+
+## ShadowOffset
+
+`ShadowOffset` specifies the x/y displacement for shadow functions like `box_shadow` and `soft_shadow`.
+
+```rust
+use egui_expressive::{box_shadow, ShadowOffset};
+
+// Drop shadow (down-right)
+let offset = ShadowOffset::drop(2.0, 4.0);
+
+// No offset (symmetric glow)
+let offset = ShadowOffset::zero();
+
+// Custom
+let offset = ShadowOffset::new(0.0, 8.0);
+
+let shapes = box_shadow(rect, Color32::from_black_alpha(80), 12.0, 0.0, offset);
+ui.painter().extend(shapes);
+```
 ```

@@ -146,4 +146,43 @@ let dimmed = with_alpha(Color32::WHITE, 0.4);
 let mut shapes = vec![shape1, shape2, shape3];
 fade_shapes(&mut shapes, 0.4);
 ui.painter().extend(shapes);
+
+---
+
+## WidgetTheme
+
+`WidgetTheme` bundles all visual properties for a widget class — background, foreground, border, rounding — so you can swap entire looks without touching draw calls.
+
+```rust
+use egui_expressive::{WidgetTheme, VisualVariant};
+
+// Derive from egui's built-in visuals
+let theme = WidgetTheme::from_egui_visuals(ui.visuals());
+
+// Resolve for current interaction state
+let resolved = theme.resolve(response, false, false);
+ui.painter().rect_filled(rect, resolved.rounding, resolved.bg);
+ui.painter().rect_stroke(rect, resolved.rounding, resolved.border);
+```
+
+---
+
+## TextStyle (enum)
+
+`TextStyle` is a semantic text category. Use it with `TextStyles` to get a concrete `FontId`.
+
+```rust
+use egui_expressive::{TextStyle, TextStyles, styled_text};
+
+let styles = TextStyles::dark();
+
+// Get a FontId for a semantic role
+let heading_font = styles.heading.font_id.clone();
+let body_font    = styles.label.font_id.clone();
+
+// Paint styled text with optional letter spacing
+styled_text(ui.painter(), pos, "Hello", &styles.heading);
+```
+
+Available styles on `TextStyles`: `label`, `heading`, `mono`, `small`, `hint`.
 ```

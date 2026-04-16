@@ -184,4 +184,53 @@ frame.show(ui, |ui| { /* ... */ });
 // Divider lines
 hrule(ui, Color32::from_gray(50), 1.0);
 vrule(ui, Color32::from_gray(50), 1.0);
+
+---
+
+## Tailwind Helper Types
+
+These types are used by `Tw` builder methods. You rarely construct them directly.
+
+### Edges
+
+Per-side values for padding and margin.
+
+```rust
+use egui_expressive::Edges;
+
+let uniform  = Edges::all(8.0);
+let vertical = Edges::symmetric_v(4.0);   // top + bottom
+let horiz    = Edges::symmetric_h(16.0);  // left + right
+```
+
+### Size
+
+Flexible sizing values.
+
+```rust
+use egui_expressive::{Tw, Size};
+
+Tw::new()
+    .w(Size::Full)      // 100% of parent
+    .h(Size::Px(48.0)); // fixed 48px
+```
+
+### Direction, Align, Justify
+
+```rust
+use egui_expressive::{Tw, Direction, Align, Justify};
+
+Tw::new()
+    .direction(Direction::Horizontal)
+    .align_items(Align::Center)
+    .justify_content(Justify::Between);
+```
+
+### FontWeight
+
+```rust
+use egui_expressive::{Tw, FontWeight};
+
+Tw::new().font_weight(FontWeight::Bold);
+```
 ```

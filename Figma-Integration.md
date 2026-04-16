@@ -98,4 +98,22 @@ let pad = tokens.spacing.lg;    // 12.0
 
 // Shade lookup (Tailwind-style)
 let mid = tokens.surface.shade(500);
+
+---
+
+## FigmaExportError
+
+`FigmaExportError` is returned by `figma_tokens_to_rust` when parsing fails.
+
+```rust
+use egui_expressive::{figma::figma_tokens_to_rust, FigmaExportError};
+
+let json = std::fs::read_to_string("tokens.json").unwrap();
+match figma_tokens_to_rust(&json) {
+    Ok(rust_code) => println!("{rust_code}"),
+    Err(FigmaExportError::ParseError(msg)) => eprintln!("Bad JSON: {msg}"),
+    Err(FigmaExportError::MissingField(field)) => eprintln!("Missing: {field}"),
+    Err(FigmaExportError::InvalidColor(val)) => eprintln!("Bad color: {val}"),
+}
+```
 ```

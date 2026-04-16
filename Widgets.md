@@ -344,3 +344,40 @@ CollapsePanel::new(ui.id().with("fx"), "FX Chain", &mut self.fx_open)
 ```
 
 The panel animates open/close with a smoothstep ease.
+
+---
+
+## DragNumber
+
+A draggable numeric display — like FL Studio's BPM counter. Shows a number inline; click-drag horizontally to change the value.
+
+- **Drag left/right** — change value at `speed` units per pixel
+- **Shift + drag** — fine control (0.1× speed)
+- **Double-click** — type a value directly
+- **Right-click** — reset to `default_value`
+
+```rust
+use egui_expressive::DragNumber;
+
+// BPM control
+ui.add(
+    DragNumber::new(&mut self.bpm, 60.0..=300.0)
+        .label("BPM")
+        .default_value(120.0)
+        .speed(1.0)
+        .decimals(1),
+);
+
+// Pitch semitones with suffix
+ui.add(
+    DragNumber::new(&mut self.pitch, -24.0..=24.0)
+        .label("PITCH")
+        .default_value(0.0)
+        .speed(0.5)
+        .decimals(0)
+        .suffix(" st"),
+);
+
+// Compact, no label
+ui.add(DragNumber::new(&mut self.tempo, 20.0..=999.0).width(48.0));
+```
